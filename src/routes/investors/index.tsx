@@ -4,8 +4,10 @@ import { ArrowUpRight, TrendingUp, Wallet, CheckCircle2, ArrowDownRight, Clock, 
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer 
 } from "recharts";
-import prop1 from "@/assets/property-1.jpg";
-import prop3 from "@/assets/property-3.jpg";
+import b1 from "@/assets/bomexa2026501.png";
+import b2 from "@/assets/bomexa2026502.png";
+import b3 from "@/assets/bomexa2026503.png";
+import b4 from "@/assets/bomexa2026504.png";
 
 export const Route = createFileRoute("/investors/")({
   component: InvestorPortalComponent,
@@ -21,15 +23,16 @@ const chartData = [
 ];
 
 const transactions = [
-  { id: 'TX-1020', property: 'Indigo Tower', type: 'Dividend', amount: '+ KES 45,000', date: 'Oct 12, 2026', status: 'Completed', positive: true },
-  { id: 'TX-1021', property: 'Azure Heights', type: 'Investment', amount: '- KES 100,000', date: 'Oct 10, 2026', status: 'Processing', positive: false },
-  { id: 'TX-1022', property: 'Wallet Deposit', type: 'Top Up', amount: '+ KES 250,000', date: 'Oct 05, 2026', status: 'Completed', positive: true },
-  { id: 'TX-1023', property: 'Savannah Villas', type: 'Dividend', amount: '+ KES 32,500', date: 'Sep 28, 2026', status: 'Completed', positive: true },
+  { id: 'TX-2026-6', property: 'Bomexa 6 Towers (Unit 402)', type: 'Dividend', amount: '+ KES 28,500', date: 'May 28, 2026', status: 'Completed', positive: true },
+  { id: 'TX-2026-5', property: 'Bomexa 6 Towers (Unit 102)', type: 'Investment', amount: '- KES 2,990,000', date: 'May 15, 2026', status: 'Completed', positive: false },
+  { id: 'TX-2026-4', property: 'Wallet Deposit', type: 'Top Up', amount: '+ KES 5,000,000', date: 'May 10, 2026', status: 'Completed', positive: true },
+  { id: 'TX-2026-3', property: 'Indigo Tower (Legacy)', type: 'Dividend', amount: '+ KES 12,500', date: 'Apr 28, 2026', status: 'Completed', positive: true },
 ];
 
 const myProperties = [
-  { name: 'Indigo Tower', units: 3, value: 'KES 2.4M', return: '14.2%', image: prop3 },
-  { name: 'Azure Heights', units: 1, value: 'KES 1.1M', return: '12.8%', image: prop1 },
+  { name: 'Bomexa 6 Towers (2BR)', units: 2, value: 'KES 13.8M', return: '9.11%', image: b2 },
+  { name: 'Bomexa 6 Towers (Studio)', units: 4, value: 'KES 11.9M', return: '10.77%', image: b4 },
+  { name: 'Bomexa 6 Towers (1BR)', units: 1, value: 'KES 4.85M', return: '9.31%', image: b3 },
 ];
 
 function InvestorPortalComponent() {
@@ -127,8 +130,8 @@ function InvestorPortalComponent() {
                 <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorBalance" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#06132A" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#06132A" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#FF4D17" stopOpacity={0.2}/>
+                      <stop offset="95%" stopColor="#FF4D17" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E9EEF5" />
@@ -136,13 +139,13 @@ function InvestorPortalComponent() {
                     dataKey="name" 
                     axisLine={false} 
                     tickLine={false} 
-                    tick={{ fill: '#06132A', opacity: 0.5, fontSize: 12 }} 
+                    tick={{ fill: '#06132A', opacity: 0.6, fontSize: 12, fontWeight: 500 }} 
                     dy={10} 
                   />
                   <YAxis 
                     axisLine={false} 
                     tickLine={false} 
-                    tick={{ fill: '#06132A', opacity: 0.5, fontSize: 12 }} 
+                    tick={{ fill: '#06132A', opacity: 0.6, fontSize: 12, fontWeight: 500 }} 
                     tickFormatter={(value) => `${value}M`} 
                   />
                   <Tooltip 
@@ -152,8 +155,8 @@ function InvestorPortalComponent() {
                   <Area 
                     type="monotone" 
                     dataKey="balance" 
-                    stroke="#06132A" 
-                    strokeWidth={3}
+                    stroke="#FF4D17" 
+                    strokeWidth={4}
                     fillOpacity={1} 
                     fill="url(#colorBalance)" 
                   />
