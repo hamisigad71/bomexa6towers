@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Bomexa — Premium Real Estate / ERP Tech Design System
+ * Palette: Deep Navy #062B66, Bright Orange #FF5A1F, Soft White #F7F8FA
+ * Aesthetic: luxury light mode · fintech polish · navy/orange identity
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-navy: var(--navy);
+  --color-navy-dark: var(--navy-dark);
+  --color-royal: var(--royal);
+  --color-orange: var(--orange);
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui;
+  --font-sans: "Inter", ui-sans-serif, system-ui;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* ── Backgrounds ─────────────────────────────────────── */
+  --background: #F7F8FA;
+  --foreground: #0F172A;
+
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+
+  /* ── Primary — Deep Navy ─────────────────────────────── */
+  --primary: #062B66;
+  --primary-foreground: #FFFFFF;
+
+  /* ── Secondary — Bright Orange ───────────────────────── */
+  --secondary: #FF5A1F;
+  --secondary-foreground: #FFFFFF;
+
+  /* ── Muted ───────────────────────────────────────────── */
+  --muted: #EEF2F7;
+  --muted-foreground: #4B5563;
+
+  /* ── Accent — Sky Gray tint ──────────────────────────── */
+  --accent: #E9EEF5;
+  --accent-foreground: #062B66;
+
+  /* ── Destructive ─────────────────────────────────────── */
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+
+  /* ── Borders & Inputs ────────────────────────────────── */
+  --border: #D9DEE7;
+  --input: #F7F8FA;
+  --ring: #062B66;
+
+  /* ── Charts ──────────────────────────────────────────── */
+  --chart-1: #062B66;   /* deep navy */
+  --chart-2: #FF5A1F;   /* orange */
+  --chart-3: #22C55E;   /* success green */
+  --chart-4: #0A3A8A;   /* royal blue */
+  --chart-5: #D8C2A4;   /* warm beige */
+
+  /* ── Brand tokens ────────────────────────────────────── */
+  --gold: #FF5A1F;             /* orange replaces gold role */
+  --gold-foreground: #FFFFFF;
+  --navy: #062B66;
+  --navy-dark: #001B4D;
+  --royal: #0A3A8A;
+  --orange: #FF5A1F;
+
+  /* ── Gradients ───────────────────────────────────────── */
+  --gradient-hero: linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%);
+  --gradient-brand: linear-gradient(135deg, #001B4D 0%, #062B66 50%, #0A3A8A 100%);
+  --gradient-cta: linear-gradient(135deg, #FF5A1F 0%, #FF7A45 100%);
+  --gradient-gold: linear-gradient(135deg, #FF5A1F 0%, #FF7A45 100%);
+  --gradient-royal: linear-gradient(135deg, #001B4D 0%, #0A3A8A 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.80), rgba(255,255,255,0.50));
+
+  /* ── Shadows (flat — no glow) ────────────────────────── */
+  --shadow-card: none;
+  --shadow-glow: none;
+  --shadow-gold: none;
+  --shadow-elev: none;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-image: linear-gradient(180deg, #FFFFFF 0%, #F7F8FA 100%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; color: #062B66; }
+  ::selection { background: rgba(6,43,102,0.12); color: #062B66; }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(6,43,102,0.08);
+  }
+  .glass-strong {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid #D9DEE7;
+  }
+
+  /* Backgrounds */
+  .bg-hero         { background: var(--gradient-hero); }
+  .bg-brand        { background: var(--gradient-brand); }
+  .bg-gold         { background: var(--gradient-cta); }
+  .bg-royal        { background: var(--gradient-royal); }
+  .bg-cta          { background: var(--gradient-cta); }
+  .bg-soft         { background: #EEF2F7; }
+  .bg-floating-tag { background: #FFF0EB; }
+
+  /* Text gradients */
+  .text-gradient-gold {
+    background: var(--gradient-cta);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-royal {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-cta {
+    background: var(--gradient-cta);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Button helpers */
+  .btn-primary           { background: #FF5A1F; color: #FFFFFF; transition: background 0.2s ease; }
+  .btn-primary:hover     { background: #E04A10; }
+  .btn-secondary         { background: #062B66; color: #FFFFFF; transition: background 0.2s ease; }
+  .btn-secondary:hover   { background: #001B4D; }
+  .btn-outline           { border: 1.5px solid #062B66; color: #062B66; background: transparent; transition: background 0.2s ease; }
+  .btn-outline:hover     { background: #E9EEF5; }
+
+  /* Shadows — all flat */
+  .shadow-card { box-shadow: none; }
+  .shadow-glow { box-shadow: none; }
+  .shadow-gold { box-shadow: none; }
+  .shadow-elev { box-shadow: none; }
+  .ring-gold   { box-shadow: 0 0 0 2px #FF5A1F; }
+
+  /* Marquee */
+  .marquee { animation: marquee 40s linear infinite; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Grain overlay disabled due to CPU freezing */
+  .grain::after {
+    display: none;
+  }
+}
